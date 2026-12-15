@@ -1,0 +1,14 @@
+{
+	"name": "BlogHackeur",
+	"short_name": "BlogHackeur",
+	"description": "Guides indépendants sur la cybersécurité : comptes piratés, téléphones suspects, arnaques et audits.",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#0b141b",
+	"theme_color": "#0b141b",
+	"lang": "fr",
+	"icons": [
+		{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+		{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+	]
+}
