@@ -33,8 +33,8 @@ COPY --from=build /app/build /usr/share/nginx/html
 EXPOSE 8080
 
 # ---------------------------------------------------------------------------
-# deploy — push build/ to Cloudflare Pages with wrangler
-# Requires CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
+# deploy — push build/ to Cloudflare Workers (static assets) with wrangler
+# Requires CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID.
 # ---------------------------------------------------------------------------
 FROM node:${NODE_VERSION}-alpine AS deploy
 WORKDIR /app
