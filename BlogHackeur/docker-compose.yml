@@ -1,0 +1,27 @@
+services:
+  # Local check of the exact static artifact that gets deployed.
+  #   docker compose up --build preview   ->  http://localhost:8080
+  preview:
+    build:
+      context: .
+      target: preview
+      args:
+        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:8080}
+        PUBLIC_CONTACT_EMAIL: ${PUBLIC_CONTACT_EMAIL:-contact@bloghackeur.fr}
+    ports:
+      - "${PREVIEW_PORT:-8080}:8080"
+
+  # One-shot deploy to Cloudflare Pages.
+  #   CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... docker compose run --rm deploy
+  deploy:
+    profiles: ["deploy"]
+    build:
+      context: .
+      target: deploy
+      args:
+        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://bloghackeur.pages.dev}
+        PUBLIC_CONTACT_EMAIL: ${PUBLIC_CONTACT_EMAIL:-contact@bloghackeur.fr}
+    environment:
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
+      CF_PAGES_BRANCH: ${CF_PAGES_BRANCH:-main}

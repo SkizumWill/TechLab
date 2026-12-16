@@ -79,6 +79,39 @@ npm run deploy          # build + wrangler pages deploy build
 
 `wrangler.toml` déclare `pages_build_output_dir = "build"`.
 
+### Option C — avec Docker
+
+Le `Dockerfile` est multi-étapes : `deps` → `build` → `preview` (nginx) et `deploy` (wrangler).
+
+```sh
+# 1. Vérifier le rendu exact du build statique
+docker compose up --build preview        # http://localhost:8080
+
+# 2. Déployer sur Cloudflare Pages
+export CLOUDFLARE_API_TOKEN=...          # jeton « Cloudflare Pages : Edit »
+export CLOUDFLARE_ACCOUNT_ID=...
+export PUBLIC_SITE_URL=https://votre-domaine.fr
+docker compose run --rm deploy
+```
+
+Sans Compose :
+
+```sh
+docker build --target preview -t bloghackeur:preview \
+  --build-arg PUBLIC_SITE_URL=https://votre-domaine.fr .
+docker run --rm -p 8080:8080 bloghackeur:preview
+
+docker build --target deploy -t bloghackeur:deploy \
+  --build-arg PUBLIC_SITE_URL=https://votre-domaine.fr .
+docker run --rm -e CLOUDFLARE_API_TOKEN -e CLOUDFLARE_ACCOUNT_ID \
+  -e CF_PAGES_BRANCH=main bloghackeur:deploy
+```
+
+`PUBLIC_SITE_URL` et `PUBLIC_CONTACT_EMAIL` sont figés **au build** (URL canoniques, sitemap,
+`robots.txt`) : ce sont des `--build-arg`, pas des variables d’exécution. Le conteneur `deploy`
+n’embarque que `build/` et `wrangler.toml`, et échoue immédiatement si les identifiants
+Cloudflare manquent.
+
 ### Domaine personnalisé
 
 Cloudflare Pages → **Custom domains** → ajouter le domaine, puis **redéployer** avec
